@@ -55,7 +55,7 @@ This repository contains the official implementation of **SKG-Diff**, a training
 
 ### 3. T2I-CompBench Benchmark (2D Spatial Compositionality, 3,000 samples)
 
-| Method | Backbone | 2D Spatial Score (↑) |
+| Method | Backbone | 2D Spatial Score (UniDet) (↑) |
 | :--- | :---: | :---: |
 | **Stable Diffusion v1.4** | SD v1.4 | 0.1246 |
 | **Stable Diffusion v2.1** | SD v2.1 | 0.1332 |
