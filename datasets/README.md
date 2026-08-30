@@ -10,10 +10,8 @@ datasets/
 ├── vs_genome/
 │   ├── VG_100K/                  # Visual Genome Raw Images (*.jpg)
 │   └── scene_graphs.json         # Scene graph annotations
-├── coco_kg/
-│   └── full_kg.jsonl             # Extracted COCO-KG Knowledge Graph nodes & edges
-└── vg_kg/
-    └── vg_full_kg.jsonl          # Extracted Visual Genome Knowledge Graph
+└── coco_kg/
+    └── full_kg.jsonl             # Unified COCO-KG Knowledge Graph nodes & edges
 ```
 
 ### Pre-packaged Sample Lists

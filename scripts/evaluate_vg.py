@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Visual Genome 256x256 Benchmark Evaluation Script for SKG-Diff.
-Generates 5,088 image samples on the standard Visual Genome test split and evaluates FID and Inception Score.
+Evaluates cross-dataset spatial grounding on the 5,088 Visual Genome test split.
 """
 import argparse
 import os
@@ -15,8 +15,8 @@ from skg_diff import SKGDiffSD3Pipeline, load_knowledge_graph
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate SKG-Diff on Visual Genome 256x256")
-    parser.add_argument("--prompts_file", type=str, default="data/vg_test_prompts.json", help="Path to Visual Genome test prompts")
-    parser.add_argument("--kg_path", type=str, default="datasets/vg_kg/vg_full_kg.jsonl", help="Visual Genome knowledge graph path")
+    parser.add_argument("--prompts_file", type=str, default="data/vg_test_samples.json", help="Path to Visual Genome test prompts")
+    parser.add_argument("--kg_path", type=str, default="datasets/coco_kg/full_kg.jsonl", help="Knowledge graph path (COCO-KG)")
     parser.add_argument("--out_dir", type=str, default="outputs/vg_sd3", help="Output directory for generated images")
     parser.add_argument("--num_samples", type=int, default=5088, help="Number of benchmark samples to evaluate")
     parser.add_argument("--strength", type=float, default=0.65, help="SDEdit strength s0")
@@ -26,7 +26,7 @@ def main():
 
     os.makedirs(args.out_dir, exist_ok=True)
 
-    print(f"[Visual Genome Evaluation] Initializing SKG-Diff Pipeline...")
+    print(f"[Visual Genome Evaluation] Initializing SKG-Diff Pipeline with COCO-KG...")
     kg_index = load_knowledge_graph(args.kg_path) if os.path.exists(args.kg_path) else None
     pipeline = SKGDiffSD3Pipeline(kg_index=kg_index)
 

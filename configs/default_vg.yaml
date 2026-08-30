@@ -9,8 +9,8 @@ pipeline:
   strength: 0.65 # SDEdit initialization noise level
 
 retrieval:
-  kg_path: "datasets/vg_kg/vg_full_kg.jsonl"
-  index_cache: "datasets/vg_kg/vg_kg_index.pkl"
+  kg_path: "datasets/coco_kg/full_kg.jsonl"
+  index_cache: "datasets/coco_kg/kg_index.pkl"
   num_variants: 3
   top_k_donors: 5
 

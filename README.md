@@ -5,7 +5,7 @@
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org/)
 [![Diffusers](https://img.shields.io/badge/Diffusers-0.30%2B-orange.svg)](https://github.com/huggingface/diffusers)
 
-This repository contains the official implementation of **SKG-Diff**, a training-free framework that grounds text-to-image diffusion generation in domain spatial knowledge graphs (COCO-KG & VG-KG) via fast inverted indexing and SDEdit latent trajectory refinement on **Stable Diffusion 3 (SD3 Medium)** and **Stable Diffusion 1.5**.
+This repository contains the official implementation of **SKG-Diff**, a training-free framework that grounds text-to-image diffusion generation in domain spatial knowledge graphs (COCO-KG) via fast inverted indexing and SDEdit latent trajectory refinement on **Stable Diffusion 3 (SD3 Medium)** and **Stable Diffusion 1.5**.
 
 ---
 
