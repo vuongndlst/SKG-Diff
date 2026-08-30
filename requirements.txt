@@ -1,0 +1,14 @@
+torch>=2.0.0
+torchvision>=0.15.0
+diffusers>=0.30.0
+transformers>=4.40.0
+accelerate>=0.28.0
+safetensors>=0.4.0
+pillow>=9.5.0
+numpy>=1.23.0
+scipy>=1.10.0
+tqdm>=4.65.0
+pyyaml>=6.0
+orjson>=3.9.0
+pytorch-fid>=0.3.0
+ftfy>=6.1.1
