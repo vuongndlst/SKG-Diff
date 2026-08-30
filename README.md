@@ -55,7 +55,7 @@ This repository contains the official implementation of **SKG-Diff**, a training
 
 ### 3. T2I-CompBench Benchmark (2D Spatial Compositionality, 3,000 samples)
 
-| Method | Backbone | 2D Spatial Metric (↑) |
+| Method | Backbone | 2D Spatial Score (↑) |
 | :--- | :---: | :---: |
 | **Stable Diffusion v1.4** | SD v1.4 | 0.1246 |
 | **Stable Diffusion v2.1** | SD v2.1 | 0.1332 |
@@ -63,6 +63,8 @@ This repository contains the official implementation of **SKG-Diff**, a training
 | **GLIGEN (CVPR 2023)** | SD v1.4 | 0.1783 |
 | **PixArt-α (ICLR 2024)** | PixArt-α | 0.1874 |
 | **SKG-Refine (Ours)** | **SD3 Medium** | **0.1958** |
+
+*Note: Evaluated across all 3,000 samples (300 official prompts × 10 random seeds) using the official UniDet 2D spatial relationship evaluator.*
 
 ---
 
