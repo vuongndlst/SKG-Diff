@@ -1,0 +1,25 @@
+# Configuration for Visual Genome 256x256 Benchmark
+pipeline:
+  backbone: "stabilityai/stable-diffusion-3-medium-diffusers"
+  torch_dtype: "float16"
+  device: "cuda"
+  resolution: [256, 256]
+  num_inference_steps: 28
+  guidance_scale: 7.0
+  strength: 0.65 # SDEdit initialization noise level
+
+retrieval:
+  kg_path: "datasets/vg_kg/vg_full_kg.jsonl"
+  index_cache: "datasets/vg_kg/vg_kg_index.pkl"
+  num_variants: 3
+  top_k_donors: 5
+
+rendering:
+  blend_mode: "feathered_alpha"
+  edge_radius: 5
+  normalize_scale: true
+
+evaluation:
+  batch_size: 4
+  num_samples: 5088
+  metrics: ["fid", "is"]

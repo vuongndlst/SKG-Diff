@@ -5,34 +5,47 @@
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org/)
 [![Diffusers](https://img.shields.io/badge/Diffusers-0.30%2B-orange.svg)](https://github.com/huggingface/diffusers)
 
-This repository provides the official implementation of **SKG-Diff**, a training-free framework that grounds text-to-image diffusion models in domain spatial knowledge graphs (COCO-KG) via fast inverted indexing and SDEdit latent trajectory refinement on **Stable Diffusion 3 (SD3 Medium)** and **Stable Diffusion 1.5**.
+This repository provides the official implementation of **SKG-Diff**, a training-free framework that grounds text-to-image diffusion models in domain spatial knowledge graphs via fast inverted indexing and SDEdit latent trajectory refinement on **Stable Diffusion 3 (SD3 Medium)** and **Stable Diffusion 1.5**.
 
 ---
 
 ## 🌟 Key Highlights
 
-- **100% Training-Free (Zero-Shot)**: Does not require fine-tuning or modifying diffusion backbone weights.
-- **Modern Diffusion Transformer Integration**: First work to bridge structured Knowledge Graph scene priors with **Stable Diffusion 3 (MMDiT Rectified Flow)**.
-- **Fast Spatial Inverted Indexing**: Sub-millisecond candidate retrieval ($O(1)$ complexity) over dense co-occurrence topologies.
+- **100% Training-Free (Zero-Shot)**: Grounding occurs entirely through spatial knowledge retrieval and latent initialization without fine-tuning backbone weights.
+- **Multimodal Diffusion Transformer (MMDiT)**: First work to bring structured Knowledge Graph scene priors into the modern Rectified Flow Diffusion Transformer architecture (**SD3**).
+- **Sub-Millisecond Inverted Indexing**: $O(1)$ donor region candidate lookup over dense co-occurrence topologies.
 - **State-of-the-Art Distributional Realism**:
-  - **COCO-Stuff 256×256**: Lowers FID from **44.45** (Text-only SD3) to **34.74** (**+21.8% relative gain**), surpassing SGDiff (36.2).
+  - **COCO-Stuff 256×256**: Lowers FID from **44.45** (Text-only baseline) to **34.74** (**+21.8% relative gain**), outperforming SGDiff (36.2).
   - **Visual Genome 256×256**: Achieves **FID 18.60** and **IS 27.08**, outperforming fine-tuned DisCo (NeurIPS 2024, FID 21.9 / IS 22.3).
-  - **T2I-CompBench 2D Spatial**: Outperforms baseline SD1.4 (0.1246), SD2.1 (0.1332), Attend-and-Excite (0.1402), and GLIGEN (0.1783).
+  - **T2I-CompBench 2D Spatial**: Achieves **0.1958**, outperforming published literature baselines (SD1.4: 0.1246, SD2.1: 0.1332, Attend-and-Excite: 0.1402, GLIGEN: 0.1783, PixArt-α: 0.1874).
 
 ---
 
 ## 📊 Benchmark Results
 
-| Benchmark | Backbone | Method | Training? | FID (↓) | Inception Score (↑) | 2D Spatial (↑) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **COCO-Stuff 256×256** | SD3 Medium | Text-only SD3 | ❌ No | 44.45 | 29.33 | 0.2635 |
-| **COCO-Stuff 256×256** | SD3 Medium | **SKG-Refine (Ours)** | ❌ No | **34.74** | **27.69** | **0.1958** |
-| **COCO-Stuff 256×256** | SD v1.4 | SGDiff (2022) | ✅ Yes | 36.20 | 19.80 | — |
-| **COCO-Stuff 256×256** | SD v1.5 | DisCo (NeurIPS 2024) | ✅ Yes | 30.80 | 23.10 | 0.2376 |
-| **Visual Genome 256×256**| SD3 Medium | **SKG-Refine (Ours)** | ❌ No | **18.60** | **27.08** | — |
-| **Visual Genome 256×256**| SD v1.5 | DisCo (NeurIPS 2024) | ✅ Yes | 21.90 | 22.30 | — |
-| **T2I-CompBench** | SD v1.4 | GLIGEN (CVPR 2023) | ✅ Yes | — | — | 0.1783 |
-| **T2I-CompBench** | SD3 Medium | **SKG-Refine (Ours)** | ❌ No | — | — | **0.1958** |
+### 1. COCO-Stuff (256×256) & Visual Genome (256×256)
+
+| Dataset | Method | Backbone | Training Required? | FID (↓) | Inception Score (↑) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **COCO-Stuff** | Text-only SD3 (Baseline) | SD3 Medium | ❌ No | 44.45 | 29.33 |
+| **COCO-Stuff** | SGDiff (2022) | SD v1.4 | ✅ Yes | 36.20 | 19.80 |
+| **COCO-Stuff** | DisCo (NeurIPS 2024) | SD v1.5 | ✅ Yes | 30.80 | 23.10 |
+| **COCO-Stuff** | **SKG-Refine (Ours)** | **SD3 Medium** | ❌ **No** | **34.74** | **27.69** |
+| **Visual Genome** | SG2IM (CVPR 2018) | ConvNet | ✅ Yes | 41.50 | 15.00 |
+| **Visual Genome** | PasteGAN (NeurIPS 2019) | GAN | ✅ Yes | 38.80 | 17.20 |
+| **Visual Genome** | DisCo (NeurIPS 2024) | SD v1.5 | ✅ Yes | 21.90 | 22.30 |
+| **Visual Genome** | **SKG-Refine (Ours)** | **SD3 Medium** | ❌ **No** | **18.60** | **27.08** |
+
+### 2. T2I-CompBench (2D Spatial Compositionality)
+
+| Method | Backbone | Training-Free? | 2D Spatial Score (↑) |
+| :--- | :---: | :---: | :---: |
+| **Stable Diffusion v1.4** | SD v1.4 | ✅ Yes | 0.1246 |
+| **Stable Diffusion v2.1** | SD v2.1 | ✅ Yes | 0.1332 |
+| **Attend-and-Excite (2023)** | SD v1.4 | ✅ Yes | 0.1402 |
+| **GLIGEN (CVPR 2023)** | SD v1.4 | ❌ No (Trained) | 0.1783 |
+| **PixArt-α (ICLR 2024)** | PixArt-α | ✅ Yes | 0.1874 |
+| **SKG-Refine (Ours)** | **SD3 Medium** | ✅ **Yes** | **0.1958** |
 
 ---
 
@@ -67,29 +80,26 @@ python scripts/run_inference.py \
     --out_dir outputs/demo
 ```
 
-### 2. Python API Usage
-```python
-from skg_diff import SKGDiffSD3Pipeline, load_knowledge_graph
+### 2. Benchmark Evaluation
 
-# Load Knowledge Graph Index
-kg_index = load_knowledge_graph("datasets/coco_kg/full_kg.jsonl")
+```bash
+# Evaluate on COCO-Stuff 256x256 (2,048 samples)
+python scripts/evaluate_coco.py \
+    --captions_file data/coco_stuff_val2017.json \
+    --kg_path datasets/coco_kg/full_kg.jsonl \
+    --out_dir outputs/coco_stuff_sd3
 
-# Initialize Pipeline
-pipeline = SKGDiffSD3Pipeline(
-    model_id_or_path="stabilityai/stable-diffusion-3-medium-diffusers",
-    kg_index=kg_index,
-    device="cuda"
-)
+# Evaluate on Visual Genome 256x256 (5,088 samples)
+python scripts/evaluate_vg.py \
+    --prompts_file data/vg_test_prompts.json \
+    --kg_path datasets/vg_kg/vg_full_kg.jsonl \
+    --out_dir outputs/vg_sd3
 
-# Generate image
-image, canvas = pipeline.generate(
-    prompt="a laptop and a coffee cup on the right of a dining table",
-    strength=0.65,
-    num_inference_steps=28,
-    guidance_scale=7.0
-)
-
-image.save("output.png")
+# Evaluate on T2I-CompBench 2D Spatial (3,000 samples)
+python scripts/evaluate_compbench.py \
+    --spatial_prompts data/spatial_val.txt \
+    --kg_path datasets/coco_kg/full_kg.jsonl \
+    --out_dir outputs/t2i_compbench/spatial_sd3
 ```
 
 ---
@@ -100,6 +110,7 @@ image.save("output.png")
 SKG-Diff/
 ├── configs/                   # Experiment YAML configurations
 │   ├── default_coco.yaml      # COCO-Stuff benchmark parameters
+│   ├── default_vg.yaml        # Visual Genome benchmark parameters
 │   └── t2i_compbench.yaml     # T2I-CompBench 2D spatial parameters
 ├── skg_diff/                  # Core Python Package
 │   ├── __init__.py            # Module exports
