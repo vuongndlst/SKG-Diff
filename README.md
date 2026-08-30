@@ -40,7 +40,7 @@ This repository provides the official implementation of **SKG-Diff**, a training
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/SKG-Diff.git
+git clone https://github.com/vuongndlst/SKG-Diff.git
 cd SKG-Diff
 
 # Create conda environment
